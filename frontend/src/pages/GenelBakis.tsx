@@ -7,7 +7,7 @@ import { Cubuklar, CokluDalga, DalgaCizgi, KutuBoyutlari, YarimGosterge } from '
 import { KusKahraman } from '../components/KusKahraman'
 import type { Isaret } from '../components/KusKahraman'
 import type { Sayfa } from '../App'
-import { DUSUK_GUVEN, gecenSure, modelAdi, sayi, useVeri, yuzde } from '../yardimcilar'
+import { DUSUK_GUVEN, gecenSure, modelAdi, puanFarki, sayi, useVeri, yuzde } from '../yardimcilar'
 
 /* ---------- Yardımcılar ---------- */
 
@@ -273,7 +273,7 @@ function OneCikanlar({ o, git }: { o: Ozet; git: (s: Sayfa) => void }) {
   const fark = payFarki(o)
   const m000 = Object.fromEntries(
     Object.entries(o.pay_deneyi).map(([mimari, n]) => [mimari, n.find((x) => x.pay === 0)?.map50_95 ?? 0]))
-  const v10Farki = ((m000.yolov10n ?? 0) - (m000.yolov8n ?? 0)) * 100
+  const v10Farki = puanFarki(m000.yolov10n ?? 0, m000.yolov8n ?? 0)
 
   const dogrulanacak = o.son_gozlemler.flatMap((g) => g.tespitler).filter((t) => t.guven < DUSUK_GUVEN).length
   const turSayilari = new Map<string, number>()
@@ -291,7 +291,7 @@ function OneCikanlar({ o, git }: { o: Ozet; git: (s: Sayfa) => void }) {
     },
     {
       ikon: Cpu, renk: '#7a5ae0', zemin: '#ece6fd', sayfa: 'modeller',
-      baslik: <>YOLOv10n kutu hassasiyetinde <b>{v10Farki >= 0 ? '+' : ''}{sayi(v10Farki, 1)} puan</b> {v10Farki >= 0 ? 'önde' : 'geride'}</>,
+      baslik: <>YOLOv10n kutu hassasiyetinde <b>{sayi(Math.abs(v10Farki), 1)} puan</b> {v10Farki >= 0 ? 'önde' : 'geride'}</>,
       alt: 'Model karşılaştırması',
     },
     dogrulanacak > 0

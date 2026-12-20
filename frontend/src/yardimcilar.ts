@@ -1,5 +1,17 @@
 import { useCallback, useEffect, useState } from 'react'
 
+/** Oranı yüzdeye çevirip ekranda gösterildiği gibi yuvarlar: 0,8525 → 85,3 (basamak = 1). */
+export function yuzdeYuvarla(deger: number, basamak = 1): number {
+  const carpan = 10 ** basamak
+  return Math.round(+(deger * 100 * carpan).toFixed(6)) / carpan
+}
+
+/** İki oran arasındaki fark (yüzde puan), ekranda görünen yuvarlanmış değerlerden: 85,3 − 84,7 = 0,6.
+ *  Ham değerlerden hesaplansaydı (85,25 − 84,73 = 0,52 → "0,5") kullanıcı gördüğü sayılarla çelişen bir fark okurdu. */
+export function puanFarki(a: number, b: number, basamak = 1): number {
+  return yuzdeYuvarla(yuzdeYuvarla(a, basamak) / 100 - yuzdeYuvarla(b, basamak) / 100, basamak)
+}
+
 /** 0,8473 → "84,7" */
 export function yuzde(deger: number | null | undefined, basamak = 1): string {
   if (deger == null) return '—'
@@ -9,6 +21,19 @@ export function yuzde(deger: number | null | undefined, basamak = 1): string {
 export function sayi(deger: number | null | undefined, basamak = 0): string {
   if (deger == null) return '—'
   return deger.toLocaleString('tr-TR', { minimumFractionDigits: basamak, maximumFractionDigits: basamak })
+}
+
+/** İşaretli fark: +4,4 / −4,4 / 0,0. Eksi için tire değil eksi işareti (−) kullanılır, payEtiketi ile aynı. */
+export function isaretli(deger: number, basamak = 1): string {
+  const metin = sayi(Math.abs(deger), basamak)
+  if (Number(metin.replace(',', '.')) === 0) return metin
+  return `${deger > 0 ? '+' : '−'}${metin}`
+}
+
+/** İşaretli yüzde, Türkçe yazımla (% başta): +%10,9 / −%9,3. Değer zaten yüzde cinsindendir (10,9 → "+%10,9"). */
+export function isaretliYuzde(deger: number, basamak = 1): string {
+  const metin = isaretli(deger, basamak)
+  return /^[+−]/.test(metin) ? `${metin[0]}%${metin.slice(1)}` : `%${metin}`
 }
 
 export function modelAdi(mimari: string): string {

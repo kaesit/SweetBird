@@ -4,7 +4,7 @@ import { api } from '../api'
 import type { Egri, ModelOzet } from '../api'
 import { EgriGrafigi, MimariLejanti, MIMARI_RENK, PAY_RENK, PayGrafigi } from '../components/Grafikler'
 import type { EgriSerisi } from '../components/Grafikler'
-import { modelAdi, payEtiketi, sayi, useVeri, yuzde } from '../yardimcilar'
+import { modelAdi, isaretli, payEtiketi, puanFarki, useVeri, yuzde } from '../yardimcilar'
 
 type Metrik = 'map50_95' | 'map50'
 const METRIK_ADI: Record<Metrik, string> = { map50_95: 'mAP50-95', map50: 'mAP50' }
@@ -104,7 +104,7 @@ export function Modeller() {
             </thead>
             <tbody>
               {tablo.map((m) => {
-                const fark = (m.metrikler.map50_95 - (anaSozluk[m.mimari]?.metrikler.map50_95 ?? 0)) * 100
+                const fark = puanFarki(m.metrikler.map50_95, anaSozluk[m.mimari]?.metrikler.map50_95 ?? 0)
                 return (
                   <tr key={m.id} className={m.ana_model ? 'vurgulu' : ''}>
                     <td><i style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, marginRight: 8, background: MIMARI_RENK[m.mimari] }} />{modelAdi(m.mimari)}</td>
@@ -113,7 +113,7 @@ export function Modeller() {
                     <td>{yuzde(m.metrikler.recall)}</td>
                     <td>{yuzde(m.metrikler.map50)}</td>
                     <td><strong>{yuzde(m.metrikler.map50_95)}</strong></td>
-                    <td>{m.ana_model ? '—' : <span className={`cip ${fark < 0 ? 'kirmizi' : 'yesil'}`}>{fark > 0 ? '+' : ''}{sayi(fark, 1)} puan</span>}</td>
+                    <td>{m.ana_model ? '—' : <span className={`cip ${fark < 0 ? 'kirmizi' : 'yesil'}`}>{isaretli(fark)} puan</span>}</td>
                   </tr>
                 )
               })}

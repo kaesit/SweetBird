@@ -4,7 +4,7 @@ import { CheckCircle2, FlaskConical, ImageUp, Loader2, Play, XCircle } from 'luc
 import { api } from '../api'
 import type { Karsilastirma, KarsilastirmaSatiri } from '../api'
 import { MimariLejanti, PAY_RENK, PayGrafigi } from '../components/Grafikler'
-import { modelAdi, payEtiketi, sayi, useVeri, yuzde } from '../yardimcilar'
+import { isaretliYuzde, modelAdi, payEtiketi, sayi, useVeri, yuzde } from '../yardimcilar'
 
 const ORNEK = '/ornek/kizilgerdan.jpg'
 
@@ -134,7 +134,7 @@ export function Laboratuvar() {
                       <td><b style={{ color: PAY_RENK[pay] }}>{payEtiketi(pay)}</b></td>
                       <td>
                         {sapma == null ? '—' : pay === 0 ? 'referans'
-                          : <span className={`cip ${Math.abs(sapma) >= 5 ? 'kirmizi' : 'sari'}`}>{sapma > 0 ? '+' : ''}{sayi(sapma, 1)}%</span>}
+                          : <span className={`cip ${Math.abs(sapma) >= 5 ? 'kirmizi' : 'sari'}`}>{isaretliYuzde(sapma)}</span>}
                       </td>
                       <td>{s?.iou == null ? '—' : sayi(s.iou, 3)}</td>
                       <td>{s?.en_iyi ? `%${yuzde(s.en_iyi.guven)}` : '—'}</td>
@@ -243,7 +243,7 @@ function IouOyunAlani({ canli }: { canli: Karsilastirma | null }) {
 
         <div>
           <div className="alan" style={{ marginBottom: 10 }}>
-            <label htmlFor="pay">Kutu alanı payı <span>{pay > 0 ? '+' : ''}{pay}%</span></label>
+            <label htmlFor="pay">Kutu alanı payı <span>{isaretliYuzde(pay, 0)}</span></label>
             <input id="pay" type="range" min={-20} max={20} step={1} value={pay} onChange={(e) => setPay(Number(e.target.value))} />
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>

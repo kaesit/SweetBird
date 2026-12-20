@@ -44,7 +44,8 @@ export const ulkeAdi = (kod?: string | null) => {
 export const yuzdeMetni = (oran: number | null | undefined) => {
   if (oran == null) return '—'
   if (oran === 0) return '%0'
-  const basamak = oran >= 0.1 ? 1 : oran >= 0.01 ? 2 : 3
+  // %13,4 · %2,86 · %0,65 · %0,042: %1'in altında üçüncü ondalık yalnızca gerçekten gerekiyorsa (%0,1'in altı) yazılır
+  const basamak = oran >= 0.1 ? 1 : oran >= 0.001 ? 2 : 3
   return `%${(oran * 100).toLocaleString('tr-TR', { minimumFractionDigits: basamak, maximumFractionDigits: basamak })}`
 }
 
