@@ -655,7 +655,7 @@ for t in yanit.json()["tespitler"]:
             <p>
               Pay modelleri eğitildikleri hatayı tahmine taşır: kızılgerdan fotoğrafında YOLOv10n +%10 modeli kutuyu
               ana modele göre %10,9 büyük, −%10 modeli %9,3 küçük çizdi (IoU 0,902 ve 0,907). Güvenleri ise ana modelle
-              neredeyse aynı kaldı (%95,5 ve %96,6’ya karşı %97,0); yani hata güven skorundan fark edilemiyor.
+              neredeyse aynı kaldı (%95,5 ve %96,5’e karşı %97,0); yani hata güven skorundan fark edilemiyor.
             </p>
           </section>
 

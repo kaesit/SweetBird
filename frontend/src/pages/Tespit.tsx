@@ -164,7 +164,7 @@ export function Tespit() {
               )}
               {sonuc.tespitler.some((t) => t.guven < DUSUK_GUVEN) && (
                 <div className="uyari" style={{ marginTop: 10 }}>
-                  Kesikli çerçeveli sonuçların güveni %{yuzde(DUSUK_GUVEN, 0)}'in altında; bir gözlemci tarafından doğrulanması önerilir.
+                  Kesikli çerçeveli sonuçların güveni %{yuzde(DUSUK_GUVEN, 0)}'nin altında; bir gözlemci tarafından doğrulanması önerilir.
                 </div>
               )}
               {sonuc.yeniden_analiz && (
