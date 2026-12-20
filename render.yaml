@@ -1,0 +1,19 @@
+# Render Blueprint: tek web servisi (Docker) + gözlemler için kalıcı disk
+services:
+  - type: web
+    name: sweetbird
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # PyTorch + modeller ~450-650 MB bellek kullanır. 512 MB'lık planlarda
+    # Eğitim Laboratuvarı (5 model birden) bellek sınırını aşabilir; 2 GB'lık "standard" önerilir.
+    plan: standard
+    region: frankfurt
+    healthCheckPath: /api/saglik
+    envVars:
+      - key: SWEETBIRD_DEPOLAMA
+        value: /var/data
+    disk:
+      name: sweetbird-veri
+      mountPath: /var/data
+      sizeGB: 1

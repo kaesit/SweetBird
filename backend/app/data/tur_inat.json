@@ -1,0 +1,310 @@
+{
+ "kaynak": "iNaturalist (araştırma düzeyi gözlemler; sayımlar GBIF'teki iNaturalist veri setinden)",
+ "aciklama": "inat_id: iNaturalist takson kimliği · gbif_key: aynı türün GBIF omurga kimliği · dunya: iNaturalist'teki araştırma düzeyi gözlem sayısı (18.12.2026) · foto: açık lisanslı tür fotoğrafı",
+ "turler": [
+  {
+   "sinif_id": 0,
+   "inat_id": 3017,
+   "inat_ad": "Columba livia",
+   "dunya": 450671,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/466776975/medium.jpg",
+    "lisans": "cc-by-sa",
+    "atif": "(c) Birds of Gilgit-Baltistan, some rights reserved (CC BY-SA)"
+   },
+   "gbif_key": 2495414
+  },
+  {
+   "sinif_id": 1,
+   "inat_id": 201233,
+   "inat_ad": "Passer italiae",
+   "dunya": 12790,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/376663737/medium.jpg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) mauro_fioretto, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 8426551
+  },
+  {
+   "sinif_id": 2,
+   "inat_id": 14850,
+   "inat_ad": "Sturnus vulgaris",
+   "dunya": 318348,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/365984069/medium.jpg",
+    "lisans": "cc-by",
+    "atif": "(c) Shiva Shenoy, some rights reserved (CC BY)"
+   },
+   "gbif_key": 9809229
+  },
+  {
+   "sinif_id": 3,
+   "inat_id": 12716,
+   "inat_ad": "Turdus merula",
+   "dunya": 228566,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/356885346/medium.jpg",
+    "lisans": "cc-by",
+    "atif": "(c) Luiz Lapa, some rights reserved (CC BY)"
+   },
+   "gbif_key": 2490719
+  },
+  {
+   "sinif_id": 4,
+   "inat_id": 144757,
+   "inat_ad": "Corvus cornix",
+   "dunya": 147396,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/114176979/medium.jpg",
+    "lisans": "cc-by-sa",
+    "atif": "(c) hedera.baltica, some rights reserved (CC BY-SA)"
+   },
+   "gbif_key": 2482515
+  },
+  {
+   "sinif_id": 5,
+   "inat_id": 3048,
+   "inat_ad": "Columba palumbus",
+   "dunya": 163865,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/108521205/medium.jpg",
+    "lisans": "cc-by-sa",
+    "atif": "(c) hedera.baltica, some rights reserved (CC BY-SA)"
+   },
+   "gbif_key": 2495455
+  },
+  {
+   "sinif_id": 6,
+   "inat_id": 15282,
+   "inat_ad": "Sylvia atricapilla",
+   "dunya": 55633,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/187041112/medium.jpg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) Marina Ribeiro, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 2492956
+  },
+  {
+   "sinif_id": 7,
+   "inat_id": 203153,
+   "inat_ad": "Parus major",
+   "dunya": 234511,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/340613122/medium.jpg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) Oscar Valencoso - Salomé Planas, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 9705453
+  },
+  {
+   "sinif_id": 8,
+   "inat_id": 18911,
+   "inat_ad": "Psittacula krameri",
+   "dunya": 44117,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2035460/medium.jpg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) Mousam Ray, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 2479226
+  },
+  {
+   "sinif_id": 9,
+   "inat_id": 13094,
+   "inat_ad": "Erithacus rubecula",
+   "dunya": 173433,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/104940884/medium.jpeg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) naturpel, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 2492462
+  },
+  {
+   "sinif_id": 10,
+   "inat_id": 144849,
+   "inat_ad": "Cyanistes caeruleus",
+   "dunya": 153795,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/41677354/medium.jpeg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) rorygardner79, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 2487879
+  },
+  {
+   "sinif_id": 11,
+   "inat_id": 9236,
+   "inat_ad": "Serinus serinus",
+   "dunya": 33621,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/71763707/medium.jpg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) brian fisher, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 2494200
+  },
+  {
+   "sinif_id": 12,
+   "inat_id": 891696,
+   "inat_ad": "Pica pica",
+   "dunya": 173948,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/103446096/medium.jpg",
+    "lisans": "cc-by-nc-sa",
+    "atif": "(c) Agustín Povedano, some rights reserved (CC BY-NC-SA)"
+   },
+   "gbif_key": 5229490
+  },
+  {
+   "sinif_id": 13,
+   "inat_id": 10070,
+   "inat_ad": "Fringilla coelebs",
+   "dunya": 188875,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/151143058/medium.jpg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) Jonny Andrews, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 2494422
+  },
+  {
+   "sinif_id": 14,
+   "inat_id": 7278,
+   "inat_ad": "Aegithalos caudatus",
+   "dunya": 75029,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/115550098/medium.jpg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) Luca Boscain, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 2495000
+  },
+  {
+   "sinif_id": 15,
+   "inat_id": 9398,
+   "inat_ad": "Carduelis carduelis",
+   "dunya": 118368,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/369311714/medium.jpg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) Antti Henttonen, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 2494686
+  },
+  {
+   "sinif_id": 16,
+   "inat_id": 145360,
+   "inat_ad": "Chloris chloris",
+   "dunya": 93260,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61258110/medium.jpg",
+    "lisans": "cc-by",
+    "atif": "(c) Martin Kunz, some rights reserved (CC BY)"
+   },
+   "gbif_key": 5845582
+  },
+  {
+   "sinif_id": 17,
+   "inat_id": 1720028,
+   "inat_ad": "Nannus troglodytes",
+   "dunya": 44821,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/123587461/medium.jpg",
+    "lisans": "cc-by",
+    "atif": "(c) William Stephens, some rights reserved (CC BY)"
+   },
+   "gbif_key": 5231438
+  },
+  {
+   "sinif_id": 18,
+   "inat_id": 336399,
+   "inat_ad": "Coloeus monedula",
+   "dunya": 98379,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/189714380/medium.jpg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) Ad Konings, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 6100954
+  },
+  {
+   "sinif_id": 19,
+   "inat_id": 117097,
+   "inat_ad": "Regulus ignicapilla",
+   "dunya": 12299,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/173469227/medium.jpg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) Ad Konings, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 6093527
+  },
+  {
+   "sinif_id": 20,
+   "inat_id": 8088,
+   "inat_ad": "Garrulus glandarius",
+   "dunya": 101388,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168146456/medium.jpg",
+    "lisans": "cc-by-sa",
+    "atif": "(c) Luc Viatour, some rights reserved (CC BY-SA)"
+   },
+   "gbif_key": 5229493
+  },
+  {
+   "sinif_id": 21,
+   "inat_id": 12992,
+   "inat_ad": "Phoenicurus phoenicurus",
+   "dunya": 35420,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/234744131/medium.jpg",
+    "lisans": "cc-by-nc",
+    "atif": "(c) Pablo Pozo, some rights reserved (CC BY-NC)"
+   },
+   "gbif_key": 5739317
+  },
+  {
+   "sinif_id": 22,
+   "inat_id": 59202,
+   "inat_ad": "Larus michahellis",
+   "dunya": 70265,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12831/medium.jpg",
+    "lisans": "cc-by-sa",
+    "atif": "(c) Jörg Hempel, some rights reserved (CC BY-SA)"
+   },
+   "gbif_key": 9413670
+  },
+  {
+   "sinif_id": 23,
+   "inat_id": 2969,
+   "inat_ad": "Streptopelia decaocto",
+   "dunya": 162045,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/72298521/medium.jpg",
+    "lisans": "cc-by-sa",
+    "atif": "(c) Iruka, some rights reserved (CC BY-SA)"
+   },
+   "gbif_key": 2495696
+  },
+  {
+   "sinif_id": 24,
+   "inat_id": 19349,
+   "inat_ad": "Myiopsitta monachus",
+   "dunya": 45769,
+   "foto": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/101224790/medium.jpg",
+    "lisans": "cc-by-sa",
+    "atif": "(c) Juan Emilio, some rights reserved (CC BY-SA)"
+   },
+   "gbif_key": 2479407
+  }
+ ],
+ "harita_veri_seti": {
+  "gbif_dataset_key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+  "aciklama": "iNaturalist Research-grade Observations (GBIF'te yayımlanan iNaturalist veri seti); nokta ve kabarcık katmanları bu veri setiyle çizilir."
+ }
+}

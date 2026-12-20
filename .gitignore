@@ -1,0 +1,58 @@
+# --- Gizli bilgiler: asla repoya girmesin ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials*.json
+
+# --- Kullanıcı verisi (gözlemler, yüklenen fotoğraflar, veritabanı) ---
+backend/depolama/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- Node / ön yüz derlemesi ---
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# --- Ultralytics / eğitim çıktıları ---
+runs/
+
+# --- Günlükler ---
+*.log
+logs/
+
+# --- Editör ve işletim sistemi dosyaları ---
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# --- Ders belgeleri: rapor, UML çıktıları ve bölüm şablonu bizde kalır ---
+rapor/
+*.docx
+*.doc
+*.pdf
+
+# --- Arşivler ---
+*.zip
