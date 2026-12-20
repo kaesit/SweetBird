@@ -8,6 +8,7 @@ UltralyticsTespitEdici kullanılır; canlı sunucuda daha hafif bir gerçekleşt
 
 from __future__ import annotations
 
+import gc
 import threading
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,10 +33,14 @@ class TurTespitEdici(Protocol):
 
 
 class UltralyticsTespitEdici:
-    """Ultralytics YOLO (.pt) modeli. Model ilk istekte yüklenir; eşzamanlı istekler sıraya girer."""
+    """Ultralytics YOLO (.pt) modeli. Model ilk istekte yüklenir; eşzamanlı istekler sıraya girer.
 
-    def __init__(self, model_yolu: Path):
+    kalici=False ise model her tespitten sonra bellekten bırakılır (düşük bellek modu).
+    """
+
+    def __init__(self, model_yolu: Path, kalici: bool = True):
         self._model_yolu = model_yolu
+        self._kalici = kalici
         self._model = None
         self._kilit = threading.Lock()
 
@@ -49,6 +54,10 @@ class UltralyticsTespitEdici:
         with self._kilit:
             model = self._yukle()
             sonuc = model.predict(goruntu, conf=guven_esigi, imgsz=640, device="cpu", verbose=False)[0]
+            if not self._kalici:
+                self._model = None
+                del model
+                gc.collect()
 
         kutular = sonuc.boxes
         return [

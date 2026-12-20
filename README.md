@@ -4,7 +4,7 @@ COCO üzerinde önceden eğitilmiş YOLOv8n ve YOLOv10n modellerinin, bölgesel 
 uzmanlaştırıldığı kuş tespit platformu. Hedef: hobi olarak fotoğraf çekenleri iNaturalist gibi vatandaş bilimi
 platformlarıyla buluşturmak ve bu platformlara tür etiketli veri sağlamak.
 
-**Aşama 1 (bu sürüm):** lokalde çalışan dashboard. Sonraki aşamalar: Render'a uygun hâle getirme → deploy.
+Lokalde iki sunucuyla (Vite + FastAPI), canlıda Render'da tek Docker servisiyle çalışır.
 
 ## Klasör yapısı
 
@@ -42,15 +42,20 @@ SweetBird/
 ## Canlıya alma (Render)
 
 Canlıda tek bir Docker servisi çalışır: `Dockerfile` önce ön yüzü derler, sonra FastAPI hem `/api` uç noktalarını
-hem de derlenmiş arayüzü (`frontend/dist`) sunar. Gözlem veritabanı ve fotoğraflar `SWEETBIRD_DEPOLAMA`
-(`/var/data`) altındaki kalıcı diske yazılır. Ayarlar `render.yaml` dosyasındadır (Blueprint).
+hem de derlenmiş arayüzü (`frontend/dist`) sunar. Ayarlar `render.yaml` dosyasındadır (Blueprint, **ücretsiz plan**).
+
+Ücretsiz planın sınırları ve alınan önlemler:
+
+- **512 MB bellek:** `SWEETBIRD_DUSUK_BELLEK=1` iken Eğitim Laboratuvarı'nın pay modelleri bellekte tutulmaz;
+  her karşılaştırmada sırayla yüklenip bırakılır. `OMP_NUM_THREADS=1` PyTorch'un bellek kullanımını düşürür.
+- **Kalıcı disk yok:** gözlemler `SWEETBIRD_DEPOLAMA` (`/tmp/sweetbird`) altına yazılır ve servis yeniden
+  başladığında ya da yeniden dağıtıldığında silinir. Kalıcı kayıt için ücretli plan + disk gerekir.
+- **Uyku:** 15 dakika istek gelmezse servis uyur; sonraki ilk istek yaklaşık 1 dakika sürer.
 
 ```bash
 docker build -t sweetbird .
-docker run -p 8000:8000 -v sweetbird-veri:/var/data sweetbird
+docker run -p 8000:8000 -m 512m -e SWEETBIRD_DUSUK_BELLEK=1 -e OMP_NUM_THREADS=1 sweetbird
 ```
-
-Bellek: PyTorch ile modeller ~450–650 MB kullanır; 512 MB'lık planlarda Eğitim Laboratuvarı (5 model) sınırı aşabilir.
 
 ## Dokümantasyon
 
@@ -169,5 +174,6 @@ büyüdükçe 4–12 puan düşüyor.
   Örnek sonuç (YOLOv10n, kızılgerdan): +%10 modeli kutuyu %10,9 büyük, −%10 modeli %9,3 küçük çiziyor;
   güvenleri ise ana modelle neredeyse aynı.
 
-> Deploy notu: Laboratuvar 8 pay modelini de çalıştırdığı için canlı sunucuda bellek kullanımı artar. Render'da
-> bellek kısıtlıysa pay modelleri ONNX'e çevrilebilir veya laboratuvar önceden hesaplanmış sonuçlarla çalışabilir.
+> Deploy notu: Laboratuvar pay modellerini de çalıştırdığı için bellek kullanımını artırır. Düşük bellek modunda
+> (`SWEETBIRD_DUSUK_BELLEK=1`) bu modeller sırayla yüklenip bırakılır. Daha fazla tasarruf için modeller ONNX'e
+> çevrilebilir.

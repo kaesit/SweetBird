@@ -37,5 +37,9 @@ YUKLEMELER = DEPOLAMA / "yuklemeler"
 # Derlenmiş ön yüz (npm run build). Varsa FastAPI bu klasörü de sunar: canlıda tek servis yeterli olur.
 ON_YUZ = Path(os.getenv("SWEETBIRD_ON_YUZ", KOK / "frontend" / "dist"))
 
+# Düşük bellek modu (Render ücretsiz plan, 512 MB): Eğitim Laboratuvarı'nın pay modelleri bellekte
+# tutulmaz, her karşılaştırmada sırayla yüklenip işi bitince bırakılır. Daha yavaş ama bellek sınırını aşmaz.
+DUSUK_BELLEK = os.getenv("SWEETBIRD_DUSUK_BELLEK", "0") == "1"
+
 AZAMI_DOSYA_BOYUTU = 10 * 1024 * 1024   # 10 MB
 AZAMI_KENAR = 1600                      # Saklanan fotoğrafın en uzun kenarı (piksel)

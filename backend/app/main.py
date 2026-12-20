@@ -41,6 +41,7 @@ async def yasam_dongusu(app: FastAPI):
     app.state.karsilastirma = KarsilastirmaServisi(
         katalog=katalog, ana_ediciler=ana_ediciler,
         pay_yollari=config.PAY_MODELLERI, azami_kenar=config.AZAMI_KENAR,
+        dusuk_bellek=config.DUSUK_BELLEK,
     )
     yield
 

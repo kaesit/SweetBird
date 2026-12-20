@@ -31,12 +31,13 @@ def iou(a: Tespit, b: Tespit) -> float:
 
 class KarsilastirmaServisi:
     def __init__(self, katalog: TurKatalogu, ana_ediciler: dict[str, TurTespitEdici],
-                 pay_yollari: dict[str, dict[int, Path]], azami_kenar: int):
+                 pay_yollari: dict[str, dict[int, Path]], azami_kenar: int, dusuk_bellek: bool = False):
         self._katalog = katalog
         self._azami_kenar = azami_kenar
-        # Her mimari için pay → tespit edici; pay 0, Tespit sayfasının kullandığı ana modelle aynı nesnedir
+        # Her mimari için pay → tespit edici; pay 0, Tespit sayfasının kullandığı ana modelle aynı nesnedir.
+        # Düşük bellek modunda pay modelleri kalıcı değildir: sırayla yüklenir ve bırakılır.
         self._ediciler: dict[str, dict[int, TurTespitEdici]] = {
-            mimari: {0: ana_ediciler[mimari], **{p: UltralyticsTespitEdici(y) for p, y in yollar.items()}}
+            mimari: {0: ana_ediciler[mimari], **{p: UltralyticsTespitEdici(y, kalici=not dusuk_bellek) for p, y in yollar.items()}}
             for mimari, yollar in pay_yollari.items()
         }
 
