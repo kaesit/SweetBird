@@ -152,7 +152,15 @@ export function PayGrafigi({ deney, metrik = 'map50_95', yukseklik = 210 }: {
         const x = scalePoint({ domain: paylar.map(String), range: [sol + 24, width - 24] })
         const y = scaleLinear({ domain: [enAz - bosluk, enCok + bosluk], range: [yukseklik - alt, 10], nice: true })
         const ciziler = y.ticks(4)
+        // Eksen etiketlerinin ondalık sayısı aralığa göre: 95,5 / 96,0 / 96,5 gibi yarım puanlık aralıklar
+        // 0 ondalıkla yazılırsa iki çizgi de "96" görünür. Adım (yüzde puanı) 1'den küçükse ondalık eklenir.
+        const adim = ciziler.length > 1 ? Math.round((ciziler[1] - ciziler[0]) * 100 * 1e6) / 1e6 : 1
+        const basamak = Math.max(0, Math.ceil(-Math.log10(adim) - 1e-9))
         const x0 = x('0') ?? 0
+        // m000 değer etiketleri: değeri yüksek olan noktanın üstüne, düşük olanın altına yazılır,
+        // böylece etiket diğer mimarinin çizgisine ya da noktasına binmez.
+        const anaDegerler = mimariler.map((m) => deney[m].find((n) => n.pay === 0)?.[metrik] ?? 0)
+        const enYuksekAna = Math.max(...anaDegerler)
         return (
           <svg width={width} height={yukseklik} role="img"
             aria-label={`Paya göre ${metrik === 'map50' ? 'mAP50' : 'mAP50-95'} grafiği`}>
@@ -160,7 +168,7 @@ export function PayGrafigi({ deney, metrik = 'map50_95', yukseklik = 210 }: {
             {ciziler.map((t) => (
               <g key={t}>
                 <line x1={sol} x2={width - 8} y1={y(t)} y2={y(t)} stroke="#ececE9" />
-                <text x={sol - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="#9a9f9b">{yuzde(t, 0)}</text>
+                <text x={sol - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="#9a9f9b">{yuzde(t, basamak)}</text>
               </g>
             ))}
             {paylar.map((p) => (
@@ -179,8 +187,9 @@ export function PayGrafigi({ deney, metrik = 'map50_95', yukseklik = 210 }: {
                       <circle cx={x(String(n.pay))} cy={y(n[metrik])} r={n.pay === 0 ? 5 : 3.5}
                         fill={n.pay === 0 ? renk : '#fff'} stroke={renk} strokeWidth={2} />
                       {n.pay === 0 && (
-                        <text x={(x('0') ?? 0) + 9} y={y(n[metrik]) + (m === 'yolov10n' ? -8 : 14)}
-                          fontSize={11} fontWeight={600} fill={renk}>{yuzde(n[metrik])}</text>
+                        <text x={(x('0') ?? 0) + 9} y={y(n[metrik]) + (n[metrik] === enYuksekAna && mimariler.length > 1 ? -8 : 14)}
+                          fontSize={11} fontWeight={600} fill={renk}
+                          stroke="#fff" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">{yuzde(n[metrik])}</text>
                       )}
                     </g>
                   ))}
