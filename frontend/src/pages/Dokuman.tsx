@@ -327,7 +327,7 @@ export function Dokuman({ git }: { git: (s: Sayfa) => void }) {
             <p>Tüm uç noktalar <code>/api</code> önekiyle sunulur ve JSON döndürür. Şu an kimlik doğrulama gerekmez.</p>
             <Parametreler konum="Ortam" satirlar={[
               { ad: 'Lokal', tip: 'http://localhost:8000', aciklama: 'Geliştirme sunucusu (uvicorn).' },
-              { ad: 'Canlı', tip: 'Render', aciklama: 'Deploy aşamasında eklenecek.' },
+              { ad: 'Canlı', tip: 'https://sweetbird.onrender.com', aciklama: 'Render (ücretsiz plan). 15 dk boşta kalınca uyur; ilk istek ~1 dk sürebilir.' },
             ]} />
           </section>
 
