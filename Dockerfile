@@ -1,7 +1,7 @@
 # Sweet Bird — tek kapsayıcı: derlenmiş React ön yüzü + FastAPI arka ucu
 #
-# Neden tek kapsayıcı? Ön yüz derlendikten sonra yalnızca statik dosyadır; onu sunmak için ikinci bir sunucu
-# çalıştırmak ek bellek, ek dağıtım ve CORS ayarı demektir. FastAPI aynı adresten ikisini de sunar (KISS).
+# Tek kapsayıcı tercihi: ön yüz derlendikten sonra statik dosyalardan oluşur. İkinci bir sunucunun ek bellek,
+# dağıtım ve CORS ayarı gerektirmemesi için ikisini de aynı adresten FastAPI sunar (KISS).
 #
 # İmaj ve bellek için alınan önlemler:
 #   1. Çok aşamalı derleme: Node.js ve node_modules yalnızca ilk aşamadadır, son imaja girmez.

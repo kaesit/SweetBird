@@ -5,8 +5,8 @@
  * toplanır. Bileşenler veri için fetch değil api.tespit(...), api.turler() gibi metotlar çağırır; bir uç nokta
  * değişirse önce bu dosya düzeltilir (low coupling, DRY). İstisna, uç noktaları canlı deneten doküman sayfasıdır.
  *
- * Aşağıdaki arayüzler sunucunun döndürdüğü JSON'un sözleşmesidir. TypeScript bunları yalnızca derleme
- * sırasında denetler; çalışma anında gelen veriyi doğrulamaz, asıl doğrulama sunucudadır.
+ * Aşağıdaki arayüzler sunucunun döndürdüğü JSON'un sözleşmesidir. Derleme sırasında denetlenirler;
+ * çalışma anındaki doğrulama sunucuda yapılır.
  */
 
 export interface Tur {
@@ -185,7 +185,7 @@ export interface ModellerYaniti {
 }
 
 /** Bütün yanıtların geçtiği ortak yol (DRY): sunucunun Türkçe hata metnini (detail) istisnaya çevirir,
- *  bileşenler HTTP durum koduyla uğraşmaz. */
+ *  bileşenler yalnızca hata mesajını görür. */
 async function yanitiOku<T>(yanit: Response): Promise<T> {
   if (!yanit.ok) {
     let mesaj = `İstek başarısız (${yanit.status})`

@@ -16,7 +16,7 @@ Tasarım: GBIF ile ilgili her şey (adres, parametre adları, "facet" biçiminde
 Dışarıya yalnızca bilgi(), dagilim() ve konum() açıktır ve bunlar uygulamanın kendi sözlük yapısını döndürür;
 main.py GBIF'in yanıt biçimini bilmez (low coupling).
 
-Hata yönetimi: dış servis bizim denetimimizde değildir. Ağ hatası istisna olarak yayılmaz, None'a çevrilir;
+Hata yönetimi: dış servise her zaman ulaşılamayabilir. Ağ hatası istisna olarak yayılmaz, None'a çevrilir;
 uç nokta 503 ya da "bilinmiyor" yanıtı verir. GBIF'e ulaşılamaması tür tespitini etkilemez.
 """
 

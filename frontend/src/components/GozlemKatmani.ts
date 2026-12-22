@@ -3,7 +3,7 @@
  *
  * Neden hazır PNG karolar değil? iNaturalist ve GBIF'in hazır ısı/nokta karoları renk ölçeğini her
  * karoda ayrı kurar ya da az kayıtlı yerleri de belirgin çizer; küçük bir adadaki birkaç gözlem,
- * binlerce gözlemli bir şehirle aynı parlaklıkta görünebilir. Burada GBIF'ten her hücrenin GERÇEK
+ * binlerce gözlemli bir şehirle aynı parlaklıkta görünebilir. Burada GBIF'ten her hücrenin gerçek
  * sayısını (vektör karo, küçük kare hücreler) alıp her hücreyi Gauss çekirdeğiyle toplar, sonra piksel
  * piksel tek bir ölçekle boyarız. CSS bulanıklığı yoktur; çizim ekranın gerçek piksel yoğunluğundadır:
  *

@@ -19,24 +19,23 @@ Aralarında yalnızca HTTP/JSON vardır; ön yüz veritabanını da modeli de bi
 Bağımlılık yönü yukarıdan aşağıdır: depo servisi bilmez, servis de FastAPI'yi bilmez. Bu yüzden
 servisler sunucu çalışmadan da çağrılıp sınanabilir.
 
-Neden mikro hizmet değil?
-    Ekip iki kişi, tek iş alanı ve tek veritabanı var. Mikro hizmetler her parçanın ayrı dağıtılmasını,
-    ayrı izlenmesini ve ağ üzerinden konuşmasını gerektirir; bu ölçekte karşılığı olmayan bir maliyettir
-    (KISS, YAGNI). Ön yüz ve arka uç ayrı geliştirilir ve yerelde iki süreç olarak çalışır; canlıda ise
-    tek Docker kapsayıcısında birlikte dağıtılır. Doğru adı: modüler monolit.
+Mimari tercihi:
+    Ekibimiz iki kişi; projede tek iş alanı ve tek veritabanı var. Mikro hizmetler her parçanın ayrı
+    dağıtılmasını ve izlenmesini gerektirdiği için bu ölçekte katmanlı mimariyi tercih ettik (KISS, YAGNI).
+    Ön yüz ve arka uç ayrı geliştirilir, yerelde iki süreç olarak çalışır; canlıda tek Docker
+    kapsayıcısında birlikte dağıtılır. Bu yapı modüler monolit olarak düşünülebilir.
 
-TASARIM DESENLERİ (yalnızca kodda gerçekten bulunanlar)
--------------------------------------------------------
+KULLANILAN TASARIM DESENLERİ
+----------------------------
     Adapter      tespit.py          UltralyticsTespitEdici, kütüphanenin arayüzünü bizimkine çevirir
     Strategy     analiz.py          model, istek anında ortak arayüz üzerinden seçilir
     Facade       analiz.py          analiz_et(), dört alt sistemi tek çağrının arkasında toplar
-    Repository   gozlem_deposu.py   SQL tek sınıfta durur (GoF deseni değil, mimari desen)
+    Repository   gozlem_deposu.py   SQL tek sınıfta toplanır (veri erişimi için mimari desen)
     Önbellek     inaturalist.py     GBIF yanıtları bellekte tutulur (Caching Proxy ile aynı amaç)
     Template Method   frontend/src/components/GozlemKatmani.ts   Leaflet karo akışının createTile adımı
 
-    Singleton bilerek listede yok: nesneler uygulama açılışında birer kez kurulur (main.py) ama sınıflar
-    ikinci bir örneği engellemez. Tek örnek olmaları sınıfın değil, kuran kodun kararıdır; testte ayrı
-    bir örnek kurulabilir.
+    Servis nesneleri uygulama açılışında birer kez kurulup paylaşılır (main.py). Sınıflar ikinci bir örneği
+    engellemediği için bunu Singleton olarak adlandırmadık; testte ayrı bir örnek kurulabilir.
 
 TASARIM İLKELERİ
 ----------------
@@ -54,9 +53,8 @@ BİLİNEN SINIRLAR
     * Tek süreç: model başına bir kilit var, aynı modele gelen istekler sıraya girer.
     * SQLite tek makinede çalışır. Birden çok sunucu gerekirse veritabanı değişir; SQL yalnızca
       GozlemDeposu'nda olduğundan değişiklik o sınıfta kalır. Fotoğraflar da ortak bir depoya taşınmalıdır.
-    * Depo için ayrı bir arayüz yok: AnalizServisi somut GozlemDeposu sınıfını alır. Tek gerçekleştirim
-      olduğu sürece ek soyutlama gereksizdir (YAGNI); ikincisi gelince TurTespitEdici gibi bir Protocol
-      çıkarılır.
+    * Depo için ayrı bir arayüz yok: AnalizServisi somut GozlemDeposu sınıfını alır. Şu an tek bir veritabanı
+      kullandığımız için eklemedik (YAGNI); ihtiyaç olursa TurTespitEdici gibi bir Protocol tanımlanabilir.
 
 Çalıştırma (SweetBird klasöründen):
     pip install -r backend/requirements.txt

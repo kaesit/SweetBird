@@ -11,18 +11,14 @@ Desendeki roller:
     Adapter (çevirmen)         UltralyticsTespitEdici   çağrıyı ve sonucu iki yönde çevirir
     Client (kullanan)          AnalizServisi, KarsilastirmaServisi
 
-Adapter burada yalnızca metot adını değiştirmez:
+Adapter'ın çevirdiği noktalar:
     parametre    guven_esigi -> conf, ayrıca imgsz ve device gibi kütüphaneye özgü ayarları ekler
     veri biçimi  tensör -> Python sayıları -> Tespit nesnesi
     yaşam döngüsü  modelin ne zaman yüklenip bırakılacağını da saklar
 
-Şu an tek gerçekleştirim var; öyleyse arayüz neden var? Adapter'ın gerekçesi gerçekleştirim sayısı değil,
-arayüz uyumsuzluğudur: predict() çıktısı zaten bir yerde çevrilmek zorundadır. Arayüz aynı zamanda makul
-bir genişleme noktasıdır (OCP): ONNX Runtime ile çalışan bir sınıf, servislere dokunmadan eklenebilir.
-O sınıf yazılmadı, çünkü bugün gerekmiyor (YAGNI).
-
-Facade değil: birçok alt sistemi sadeleştirmez, tek bir sınıfı çevirir.
-Decorator değil: nesneye yeni davranış eklemez.
+Şu an tek bir gerçekleştirim var. Deseni, predict() çıktısı ile servislerin beklediği yapı farklı olduğu için
+kullandık. Arayüz aynı zamanda bir genişleme noktası sağlıyor (OCP): ONNX Runtime ile çalışan bir sınıf,
+servislere dokunmadan eklenebilir. Şimdilik ihtiyaç olmadığı için böyle bir sınıf yazmadık (YAGNI).
 """
 
 from __future__ import annotations

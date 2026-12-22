@@ -6,10 +6,8 @@ Sunum katmanının sunucu tarafı. İki sorumluluğu vardır:
   2. HTTP'yi iş katmanına çevirmek: isteği doğrula, servisi çağır, sonucu ya da hata kodunu döndür.
 Tespit, kayıt ve hesaplama kuralları burada değil servislerdedir (SRP).
 
-İş kuralı içermeyen uç noktalar (listeleme, konum güncelleme) depoyu doğrudan çağırır. Araya sadece çağrıyı
-ileten bir servis metodu koymak, iş yapmayan bir katman eklemek olurdu (KISS).
-
-Not: @app.get gibi ifadeler Python dilinin dekoratörleridir, GoF Decorator deseni değildir.
+İş kuralı içermeyen uç noktalar (listeleme, konum güncelleme) depoyu doğrudan çağırır. Bu uçlar için
+yalnızca çağrıyı ileten ek bir servis metodu yazmadık (KISS).
 """
 
 from __future__ import annotations
@@ -38,9 +36,9 @@ from .turler import TurKatalogu
 @asynccontextmanager
 async def yasam_dongusu(app: FastAPI):
     # Nesnelerin kurulduğu yer (composition root). Dependency Injection burada elle yapılır: hangi somut
-    # sınıfın kullanılacağına bu fonksiyon karar verir, servisler hazır nesneyi alır. Ayrı bir DI
-    # kütüphanesi bu sayıda nesne için gereksizdir (KISS).
-    # Her nesne açılışta bir kez kurulur ve app.state üzerinden paylaşılır; Singleton deseni değildir.
+    # sınıfın kullanılacağına bu fonksiyon karar verir, servisler hazır nesneyi alır. Nesne sayısı az
+    # olduğu için ayrı bir DI kütüphanesi kullanmadık (KISS).
+    # Her nesne açılışta bir kez kurulur ve app.state üzerinden paylaşılır.
     katalog = TurKatalogu(config.TUR_DOSYASI)
     depo = GozlemDeposu(config.VERITABANI)
     # Ana modeller Tespit sayfası ve Eğitim Laboratuvarı arasında paylaşılır (bellekte tek kopya)

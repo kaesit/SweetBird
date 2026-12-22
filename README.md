@@ -169,7 +169,7 @@ büyüdükçe 4–12 puan düşüyor.
 - **Konum kararı:** Fotoğrafta GPS varsa o nokta, yoksa haritada tıklanan nokta için ilçe → il → ülke düzeyinde pay ve
   sıra gösterilir: "Napoli: kuş gözlemlerinin %15,4 kadarı kaya güvercini · 1. sırada".
   Sayımlar iNaturalist'in GBIF'e aktardığı açık lisanslı gözlemlerden yapılır; servisler ücretsiz ve anahtarsızdır.
-- **Eğitim Laboratuvarı:** Pay modelleri yalnızca istatistik olarak değil, "böyle eğitilmez" örneği olarak gösterilir:
+- **Eğitim Laboratuvarı:** Pay modelleriyle, eğitim kutularının boyutunun sonuca etkisi gösterilir:
   aynı fotoğrafta beş modelin kutusu üst üste çizilir, IoU oyun alanı neden mAP50-95'in düştüğünü anlatır.
   Örnek sonuç (YOLOv10n, kızılgerdan): +%10 modeli kutuyu %10,9 büyük, −%10 modeli %9,3 küçük çiziyor;
   güvenleri ise ana modelle neredeyse aynı.

@@ -27,7 +27,7 @@ MODEL_DOSYALARI: dict[str, Path] = {
 VARSAYILAN_MODEL = "yolov8n"
 
 # Pay deneyi modelleri: eğitim kutularının alanı %5 / %10 büyütülüp küçültülmüş.
-# Yalnızca Eğitim Laboratuvarı'nda "böyle eğitilmez" karşılaştırması için kullanılır.
+# Yalnızca Eğitim Laboratuvarı'nda kutu boyutunun etkisini göstermek için kullanılır.
 PAY_MODELLERI: dict[str, dict[int, Path]] = {
     mimari: {
         pay: KOK / "yolo_modelleri_pay" / mimari / f"{mimari}_{'arti' if pay > 0 else 'eksi'}{abs(pay)}.pt"
