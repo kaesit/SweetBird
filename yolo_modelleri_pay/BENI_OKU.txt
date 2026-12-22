@@ -1,5 +1,0 @@
-﻿YOLOv8n ve YOLOv10n, 25 kus turu (siniflar: classes.txt, Turkce/Ingilizce adlar: species.csv).
-Her model, egitim kutulari belli bir payla buyutulmus/kucultulmus veriyle egitildi.
-Pay ALAN bazli: arti10 = kutu alani %10 buyuk, eksi10 = %10 kucuk, arti5 / eksi5 ayni sekilde.
-Tohum 0 (s0) egitimleri, best.pt.
-Kullanim (Ultralytics): from ultralytics import YOLO; YOLO("yolov8n/yolov8n_arti5.pt").predict("foto.jpg")
