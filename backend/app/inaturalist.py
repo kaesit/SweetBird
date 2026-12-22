@@ -11,6 +11,13 @@ Pay = yerdeki türün gözlem sayısı / yerdeki tüm kuş (Aves) gözlemleri. P
 göre düzeltilmiş bir göstergedir; ham sayı ise gözlemcinin çok olduğu yerleri (ABD, Birleşik Krallık)
 öne çıkarır. Az gözlemli yerlerde pay yanıltıcı olacağından, pay sıralamasına yalnızca en az
 ESIK kadar kuş gözlemi olan yerler girer.
+
+Tasarım: GBIF ile ilgili her şey (adres, parametre adları, "facet" biçimindeki yanıtlar) bu sınıfta kalır.
+Dışarıya yalnızca bilgi(), dagilim() ve konum() açıktır ve bunlar uygulamanın kendi sözlük yapısını döndürür;
+main.py GBIF'in yanıt biçimini bilmez (low coupling).
+
+Hata yönetimi: dış servis bizim denetimimizde değildir. Ağ hatası istisna olarak yayılmaz, None'a çevrilir;
+uç nokta 503 ya da "bilinmiyor" yanıtı verir. GBIF'e ulaşılamaması tür tespitini etkilemez.
 """
 
 from __future__ import annotations
@@ -46,6 +53,9 @@ class INaturalistServisi:
     def _istek(self, yol: str, parametreler: list[tuple[str, object]] | dict | None = None) -> dict | list | None:
         sorgu = urllib.parse.urlencode(parametreler or {}, doseq=True)
         url = f"{GBIF}{yol}" + (f"?{sorgu}" if sorgu else "")
+        # Önbellek (cache-aside): önce belleğe bakılır, yoksa GBIF'e gidilir ve yanıt saklanır.
+        # Caching Proxy ile aynı amaç; bütün istekler bu tek metottan geçtiği için ayrı bir vekil sınıf yok.
+        # Kilit ağ isteği sırasında tutulmaz, yoksa paralel sorgular birbirini beklerdi.
         with self._kilit:
             if url in self._onbellek:
                 return self._onbellek[url]  # type: ignore[return-value]

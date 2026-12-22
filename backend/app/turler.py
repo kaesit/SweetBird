@@ -1,4 +1,10 @@
-"""Modelin tanıdığı 25 kuş türünün kataloğu (species.csv)."""
+"""
+Modelin tanıdığı 25 kuş türünün kataloğu (species.csv).
+
+Tasarım: Tür adlarının tek doğruluk kaynağıdır (DRY). Diğer modüller yalnızca sinif_id taşır, adı buradan
+sorar; bir Türkçe ad düzeltilecekse tek satır değişir. Dosya açılışta bir kez okunur, Tur nesneleri
+değiştirilemez (frozen), bu yüzden istekler arasında kilitsiz paylaşılabilir.
+"""
 
 from __future__ import annotations
 

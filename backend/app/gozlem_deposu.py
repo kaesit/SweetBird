@@ -1,4 +1,16 @@
-"""Analiz edilen fotoğrafların (gözlemlerin) ve tespitlerin SQLite deposu."""
+"""
+Analiz edilen fotoğrafların (gözlemlerin) ve tespitlerin SQLite deposu.
+
+REPOSITORY deseni (GoF'un 23 deseninden biri değil, veri erişimi için bir mimari desendir):
+gözlemlerle ilgili bütün SQL bu sınıftadır. Servisler tablo ve sütun adı bilmez; ekle(), listele(), sil()
+gibi iş diline yakın metotlar çağırır. Kazanç:
+  - SRP: şema değişirse değişecek yer burasıdır.
+  - Low coupling: SQLite'tan başka bir veritabanına geçiş bu sınıfta kalır.
+  - Güvenlik: kullanıcı değerleri SQL metnine eklenmez, hep "?" parametresiyle geçer.
+
+Veri bütünlüğü SOLID ile değil transaction ile sağlanır: yazma işlemleri "with self._baglanti" bloğundadır,
+hata olursa tamamı geri alınır. Yani tespitleri yazılamamış yarım bir gözlem kalmaz.
+"""
 
 from __future__ import annotations
 
@@ -38,6 +50,8 @@ CREATE INDEX IF NOT EXISTS ix_tespitler_gozlem ON tespitler(gozlem_id);
 class GozlemDeposu:
     def __init__(self, yol: Path):
         yol.parent.mkdir(parents=True, exist_ok=True)
+        # Uç noktalar iş parçacığı havuzunda çalışır; tek bağlantı paylaşıldığı için erişim kilitle sıralanır.
+        # Bağlantı havuzu bu yükte gereksiz karmaşıklık olurdu (KISS).
         self._baglanti = sqlite3.connect(yol, check_same_thread=False)
         self._baglanti.row_factory = sqlite3.Row
         self._baglanti.execute("PRAGMA foreign_keys = ON")

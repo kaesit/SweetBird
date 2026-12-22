@@ -4,6 +4,9 @@ Yüklenen fotoğrafın hazırlanması.
 Fotoğraftaki EXIF bilgisinden çekim tarihi ve GPS konumu okunur, ardından fotoğraf
 EXIF'siz olarak yeniden kaydedilir. Böylece kullanıcının ev konumu gibi kişisel
 bilgiler sunucuda saklanan dosyaya taşınmaz; yalnızca gözlem kaydında tutulur.
+
+Tasarım: Saklanacak bir durum olmadığı için sınıf değil, fonksiyonlar kullanıldı (KISS). İki servis de
+hazirla() fonksiyonunu çağırır; boyutlandırma ve yön düzeltme kuralı tek yerdedir (DRY).
 """
 
 from __future__ import annotations

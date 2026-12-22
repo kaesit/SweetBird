@@ -1,4 +1,21 @@
-"""Fotoğraf analizi: hazırla → tespit et → EXIF'siz kaydet → gözlem olarak sakla."""
+"""
+Fotoğraf analizi: hazırla → tespit et → EXIF'siz kaydet → gözlem olarak sakla.
+
+İş mantığı katmanı. FastAPI nesnesi kullanmaz (durum kodu, UploadFile yok), SQL de yazmaz (depoyu çağırır).
+HTTP'ye tek değindiği yer gozlem_dto'nun ürettiği foto_url yoludur.
+
+FACADE: main.py tek bir çağrı yapar, analiz_et(). Arkasında foto (görüntü hazırlama), tespit edici (model),
+depo (veritabanı) ve dosya sistemi belirli bir sırayla çalışır. Uç nokta bu sırayı bilseydi akıştaki her
+değişiklik HTTP katmanını da değiştirirdi.
+
+STRATEGY: Aynı iş (tespit) farklı modellerle yapılabilir ve hangisinin kullanılacağı istek anında seçilir.
+    Strategy           TurTespitEdici arayüzü
+    Somut stratejiler  sözlükteki tespit ediciler: "yolov8n" ve "yolov10n"
+    Context            AnalizServisi; stratejiyi yalnızca arayüz üzerinden çağırır
+Buradaki iki strateji aynı sınıfın farklı ağırlık dosyalarıyla kurulmuş iki nesnesidir; Ultralytics iki
+mimariyi de aynı arayüzle çalıştırdığı için ayrı sınıf yazmak kod tekrarı olurdu (DRY). Yeni model eklemek
+config.MODEL_DOSYALARI'na bir satır eklemektir; bu dosyada model adına bakan bir if/else yoktur (OCP).
+"""
 
 from __future__ import annotations
 
@@ -15,6 +32,9 @@ from .turler import TurKatalogu
 
 
 class AnalizServisi:
+    # Dependency Injection: servis bağımlılıklarını kendisi kurmaz, kurucusundan hazır alır (main.py kurar).
+    # tespit_ediciler'in türü somut sınıf değil arayüzdür (DIP): testte gerçek model yerine sabit sonuç
+    # döndüren sahte bir tespit edici verilebilir.
     def __init__(self, katalog: TurKatalogu, depo: GozlemDeposu,
                  tespit_ediciler: dict[str, TurTespitEdici], yuklemeler: Path, azami_kenar: int):
         self._katalog = katalog
@@ -31,6 +51,7 @@ class AnalizServisi:
     def analiz_et(self, veri: bytes, model: str, guven_esigi: float) -> dict:
         foto = hazirla(veri, self._azami_kenar)
 
+        # Strategy seçimi: hangi model olduğu yalnızca sözlük anahtarıdır, çağrı hepsinde aynıdır
         baslangic = time.perf_counter()
         tespitler = self._tespit_ediciler[model].tespit_et(foto.goruntu, guven_esigi)
         sure_ms = round((time.perf_counter() - baslangic) * 1000, 1)

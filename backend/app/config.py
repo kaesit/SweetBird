@@ -1,4 +1,10 @@
-"""Uygulama genelindeki yollar ve ayarlar. Ortam değişkenleriyle değiştirilebilir (Render için)."""
+"""
+Uygulama genelindeki yollar ve ayarlar. Ortam değişkenleriyle değiştirilebilir (Render için).
+
+Tasarım: Ayarlar tek yerdedir (DRY). Bu modülü yalnızca main.py okur ve değerleri servislere parametre
+olarak geçirir; servisler config'i içe aktarmaz, yani gizli bir global bağımlılıkları yoktur.
+Ortama göre değişen değerler koddan ayrıldığı için aynı imaj yerelde ve sunucuda değişmeden çalışır.
+"""
 
 from __future__ import annotations
 
@@ -12,7 +18,8 @@ TUR_DOSYASI = KOK / "species.csv"
 METRIK_DOSYASI = VERI / "model_metrics.json"
 INAT_DOSYASI = VERI / "tur_inat.json"
 
-# Tespitte kullanılan ana modeller (eğitim kutuları değiştirilmemiş m000 modelleri)
+# Tespitte kullanılan ana modeller (eğitim kutuları değiştirilmemiş m000 modelleri).
+# Genişleme noktası (OCP): buraya eklenen her model /api/tespit'te seçilebilir olur.
 MODEL_DOSYALARI: dict[str, Path] = {
     "yolov8n": KOK / "yolo_modelleri_m000" / "yolov8n_m000_s0_best.pt",
     "yolov10n": KOK / "yolo_modelleri_m000" / "yolov10n_m000_s0_best.pt",

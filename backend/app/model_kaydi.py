@@ -3,6 +3,9 @@ Eğitilmiş modellerin metrik kaydı (scripts/extract_metrics.py ile üretilen J
 
 Pay deneyi: aynı veri setiyle eğitilen modellerde yalnızca eğitim kutularının alanı
 %5 / %10 büyütülüp küçültülmüştür. Ana (m000) modeller kutulara dokunulmadan eğitilmiştir.
+
+Tasarım: Salt okunur veri erişim sınıfıdır. JSON'un iç yapısını yalnızca bu sınıf bilir. Metrikler her
+açılışta .pt dosyalarından okunmaz; bir kez çıkarılıp saklanır, böylece açılışta 10 model yüklenmez.
 """
 
 from __future__ import annotations
