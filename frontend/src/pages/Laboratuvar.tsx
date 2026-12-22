@@ -68,7 +68,7 @@ export function Laboratuvar() {
       <header className="ust-bilgi">
         <div>
           <div className="ust-etiket"><FlaskConical size={13} /> Eğitim laboratuvarı</div>
-          <h1 className="sayfa-baslik">Böyle eğitilmez.</h1>
+          <h1 className="sayfa-baslik">Kutu boyutunun etkisi</h1>
           <p className="alt-baslik" style={{ maxWidth: 720 }}>
             Aynı veri, aynı mimari, aynı 150 epoch. Tek fark: pay modellerinde eğitim etiketlerindeki kutuların alanı
             %5 ve %10 büyütülüp küçültüldü. Sonuç aşağıda, aynı fotoğraf üzerinde canlı olarak.
@@ -173,27 +173,27 @@ export function Laboratuvar() {
       </div>
 
       <section className="kart" style={{ marginTop: 14 }}>
-        <div className="kart-baslik"><span>Dersler</span></div>
+        <div className="kart-baslik"><span>Bulgularımız</span></div>
         <ol className="ders-listesi">
           <li>
-            <strong>Model etiketteki hatayı aynen öğrenir.</strong>
+            <strong>Modeller etiketteki kutu payını öğreniyor.</strong>
             <span>
               {satir(10)?.alan_orani != null && satir(-10)?.alan_orani != null
-                ? <>Bu fotoğrafta +%10 ile eğitilen model kutuyu %{sayi((satir(10)!.alan_orani! - 1) * 100, 1)} büyük, −%10 ile eğitilen %{sayi((1 - satir(-10)!.alan_orani!) * 100, 1)} küçük çizdi. Etiketteki sistematik hata, tahminde sistematik hataya dönüşür.</>
+                ? <>Bu fotoğrafta +%10 ile eğitilen model kutuyu %{sayi((satir(10)!.alan_orani! - 1) * 100, 1)} büyük, −%10 ile eğitilen %{sayi((1 - satir(-10)!.alan_orani!) * 100, 1)} küçük çizdi. Etiketteki sistematik fark tahmine de yansıyor.</>
                 : 'Pay modelleri, eğitildikleri kutu payını tahminlerine taşır.'}
             </span>
           </li>
           <li>
-            <strong>Güven skoru hatayı göstermez.</strong>
-            <span>Yanlış boyutta kutu çizen modeller, ana modelle neredeyse aynı güvenle sonuç veriyor. Güven skoruna bakarak hatayı fark edemezsin; ancak ölçerek bulabilirsin.</span>
+            <strong>Güven skoru bu farkı yansıtmıyor.</strong>
+            <span>Yanlış boyutta kutu çizen modeller, ana modelle neredeyse aynı güvenle sonuç veriyor. Bu nedenle fark, güven skorundan değil ölçümlerden anlaşılıyor.</span>
           </li>
           <li>
-            <strong>mAP50 tek başına yanıltır.</strong>
-            <span>Bütün modeller mAP50’de neredeyse eşit. Kutu kalitesini görmek için mAP50-95 (veya daha yüksek IoU eşikleri) raporlanmalı.</span>
+            <strong>mAP50 farkı tek başına göstermiyor.</strong>
+            <span>Bütün modeller mAP50’de neredeyse eşit. Kutu kalitesini görmek için biz mAP50-95’e baktık.</span>
           </li>
           <li>
-            <strong>Doğru yol: sıkı ve tutarlı etiket.</strong>
-            <span>Kutu nesnenin kenarlarına oturmalı ve tüm veri setinde aynı kurala göre çizilmeli. Daha geniş bağlam gerekiyorsa bu, etiketi bozarak değil veri artırma (kırpma, ölçekleme) ile sağlanmalı.</span>
+            <strong>Tercihimiz: sıkı ve tutarlı etiket.</strong>
+            <span>Bu sonuçlara göre uygulamada, kutuları nesnenin kenarlarına oturan m000 modellerini kullandık. Daha geniş bağlam gerekirse etiketi değiştirmek yerine veri artırma (kırpma, ölçekleme) denenebilir.</span>
           </li>
         </ol>
       </section>
@@ -226,7 +226,7 @@ function IouOyunAlani({ canli }: { canli: Karsilastirma | null }) {
 
   return (
     <section className="kart">
-      <div className="kart-baslik"><span>Neden zarar veriyor? IoU oyun alanı</span></div>
+      <div className="kart-baslik"><span>Kutu boyutu mAP50-95’i nasıl etkiliyor? IoU oyun alanı</span></div>
       <p className="metin-paragraf" style={{ marginTop: 0 }}>
         mAP50-95, kutunun doğru sayılması için 10 farklı IoU eşiğinin (0,50 → 0,95) ortalamasını alır.
         Kutunun alanını değiştir: merkezi tam isabet olsa bile hangi eşiklerin kaybedildiğini gör.
