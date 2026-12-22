@@ -4,16 +4,19 @@ Eğitim Laboratuvarı: aynı fotoğrafı ana (m000) model ve pay modelleriyle ç
 Pay modellerinde eğitim kutularının alanı %5 / %10 büyütülüp küçültülmüştür. Burada her modelin en
 güvenli kutusu, ana modelin kutusuyla alan oranı ve IoU (kesişim / birleşim) üzerinden karşılaştırılır.
 Not: Referans ana modelin tahminidir, elle çizilmiş gerçek kutu değildir.
+
+Tasarım: AnalizServisi ile aynı arayüzü (TurTespitEdici) kullanır ama ayrı bir servistir, çünkü değişme
+nedenleri farklıdır (SRP): biri gözlem kaydeder, bu ise hiçbir şey kaydetmeden ölçüm yapar. alan() ve iou()
+durum tutmadığı için sınıf metodu değil, tek başına sınanabilen saf fonksiyonlardır.
 """
 
 from __future__ import annotations
 
 import time
 from dataclasses import asdict
-from pathlib import Path
 
 from .foto import hazirla
-from .tespit import Tespit, TurTespitEdici, UltralyticsTespitEdici
+from .tespit import Tespit, TurTespitEdici
 from .turler import TurKatalogu
 
 
@@ -30,16 +33,12 @@ def iou(a: Tespit, b: Tespit) -> float:
 
 
 class KarsilastirmaServisi:
-    def __init__(self, katalog: TurKatalogu, ana_ediciler: dict[str, TurTespitEdici],
-                 pay_yollari: dict[str, dict[int, Path]], azami_kenar: int, dusuk_bellek: bool = False):
+    # Dependency Injection: tespit ediciler hazır gelir (main.py kurar). Servis yalnızca TurTespitEdici
+    # arayüzünü bilir (DIP); modelin hangi kütüphaneyle çalıştığını ve bellekte kalıp kalmadığını bilmez.
+    def __init__(self, katalog: TurKatalogu, ediciler: dict[str, dict[int, TurTespitEdici]], azami_kenar: int):
         self._katalog = katalog
+        self._ediciler = ediciler      # mimari → pay → tespit edici; pay 0 ana modeldir
         self._azami_kenar = azami_kenar
-        # Her mimari için pay → tespit edici; pay 0, Tespit sayfasının kullandığı ana modelle aynı nesnedir.
-        # Düşük bellek modunda pay modelleri kalıcı değildir: sırayla yüklenir ve bırakılır.
-        self._ediciler: dict[str, dict[int, TurTespitEdici]] = {
-            mimari: {0: ana_ediciler[mimari], **{p: UltralyticsTespitEdici(y, kalici=not dusuk_bellek) for p, y in yollar.items()}}
-            for mimari, yollar in pay_yollari.items()
-        }
 
     @property
     def mimariler(self) -> list[str]:

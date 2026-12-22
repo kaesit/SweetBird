@@ -1,4 +1,16 @@
-"""Sweet Bird API — FastAPI uygulaması."""
+"""
+Sweet Bird API — FastAPI uygulaması.
+
+Sunum katmanının sunucu tarafı. İki sorumluluğu vardır:
+  1. Nesneleri kurup birbirine bağlamak (yasam_dongusu).
+  2. HTTP'yi iş katmanına çevirmek: isteği doğrula, servisi çağır, sonucu ya da hata kodunu döndür.
+Tespit, kayıt ve hesaplama kuralları burada değil servislerdedir (SRP).
+
+İş kuralı içermeyen uç noktalar (listeleme, konum güncelleme) depoyu doğrudan çağırır. Araya sadece çağrıyı
+ileten bir servis metodu koymak, iş yapmayan bir katman eklemek olurdu (KISS).
+
+Not: @app.get gibi ifadeler Python dilinin dekoratörleridir, GoF Decorator deseni değildir.
+"""
 
 from __future__ import annotations
 
@@ -25,10 +37,21 @@ from .turler import TurKatalogu
 
 @asynccontextmanager
 async def yasam_dongusu(app: FastAPI):
+    # Nesnelerin kurulduğu yer (composition root). Dependency Injection burada elle yapılır: hangi somut
+    # sınıfın kullanılacağına bu fonksiyon karar verir, servisler hazır nesneyi alır. Ayrı bir DI
+    # kütüphanesi bu sayıda nesne için gereksizdir (KISS).
+    # Her nesne açılışta bir kez kurulur ve app.state üzerinden paylaşılır; Singleton deseni değildir.
     katalog = TurKatalogu(config.TUR_DOSYASI)
     depo = GozlemDeposu(config.VERITABANI)
     # Ana modeller Tespit sayfası ve Eğitim Laboratuvarı arasında paylaşılır (bellekte tek kopya)
     ana_ediciler = {ad: UltralyticsTespitEdici(yol) for ad, yol in config.MODEL_DOSYALARI.items()}
+    # Pay 0, Tespit sayfasının kullandığı ana modelle aynı nesnedir. Düşük bellek modunda pay modelleri
+    # kalıcı değildir: sırayla yüklenir ve bırakılır.
+    pay_ediciler = {
+        mimari: {0: ana_ediciler[mimari],
+                 **{pay: UltralyticsTespitEdici(yol, kalici=not config.DUSUK_BELLEK) for pay, yol in yollar.items()}}
+        for mimari, yollar in config.PAY_MODELLERI.items()
+    }
 
     app.state.katalog = katalog
     app.state.depo = depo
@@ -39,9 +62,7 @@ async def yasam_dongusu(app: FastAPI):
         yuklemeler=config.YUKLEMELER, azami_kenar=config.AZAMI_KENAR,
     )
     app.state.karsilastirma = KarsilastirmaServisi(
-        katalog=katalog, ana_ediciler=ana_ediciler,
-        pay_yollari=config.PAY_MODELLERI, azami_kenar=config.AZAMI_KENAR,
-        dusuk_bellek=config.DUSUK_BELLEK,
+        katalog=katalog, ediciler=pay_ediciler, azami_kenar=config.AZAMI_KENAR,
     )
     yield
 
@@ -51,6 +72,8 @@ app = FastAPI(title="Sweet Bird API", version="0.4.0", lifespan=yasam_dongusu)
 
 def _foto_oku(foto: UploadFile, guven: float) -> bytes:
     """Yüklenen dosyayı ortak kurallarla doğrular ve okur."""
+    # DRY: /api/tespit ve /api/karsilastir aynı kuralları kullanır. Ön yüz de denetleyebilir ama güvenlik
+    # için asıl denetim sunucudadır. En fazla sınır + 1 bayt okunur: büyük dosya belleğe tümüyle alınmaz.
     if not 0.05 <= guven <= 0.95:
         raise HTTPException(400, "Güven eşiği 0,05 ile 0,95 arasında olmalıdır.")
     if foto.content_type and not foto.content_type.startswith("image/"):
