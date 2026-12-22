@@ -1,4 +1,13 @@
-// Backend (FastAPI) ile konuşan tipler ve yardımcılar.
+/**
+ * Backend (FastAPI) ile konuşan tipler ve yardımcılar.
+ *
+ * İstemci-sunucu sınırının ön yüzdeki tarafıdır: /api adresleri, HTTP metotları ve form alanı adları burada
+ * toplanır. Bileşenler veri için fetch değil api.tespit(...), api.turler() gibi metotlar çağırır; bir uç nokta
+ * değişirse önce bu dosya düzeltilir (low coupling, DRY). İstisna, uç noktaları canlı deneten doküman sayfasıdır.
+ *
+ * Aşağıdaki arayüzler sunucunun döndürdüğü JSON'un sözleşmesidir. TypeScript bunları yalnızca derleme
+ * sırasında denetler; çalışma anında gelen veriyi doğrulamaz, asıl doğrulama sunucudadır.
+ */
 
 export interface Tur {
   sinif_id: number
@@ -175,6 +184,8 @@ export interface ModellerYaniti {
   pay_deneyi: PayDeneyi
 }
 
+/** Bütün yanıtların geçtiği ortak yol (DRY): sunucunun Türkçe hata metnini (detail) istisnaya çevirir,
+ *  bileşenler HTTP durum koduyla uğraşmaz. */
 async function yanitiOku<T>(yanit: Response): Promise<T> {
   if (!yanit.ok) {
     let mesaj = `İstek başarısız (${yanit.status})`

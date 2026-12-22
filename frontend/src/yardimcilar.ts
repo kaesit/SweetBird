@@ -52,7 +52,9 @@ export function gecenSure(iso: string): string {
   return `${Math.floor(fark / 86400)} gün önce`
 }
 
-/** Bir API çağrısını yükleniyor / hata / veri durumlarıyla sarar. */
+/** Bir API çağrısını yükleniyor / hata / veri durumlarıyla sarar.
+ *  Aynı üç durumu her sayfada yeniden yazmamak için ortak bir hook'tur (DRY). Hangi çağrının yapılacağını
+ *  bilmez, parametre olarak alır; bu yüzden bütün uç noktalarla kullanılabilir. */
 export function useVeri<T>(getir: () => Promise<T>, bagimliliklar: unknown[] = []) {
   const [veri, setVeri] = useState<T | null>(null)
   const [hata, setHata] = useState<string | null>(null)

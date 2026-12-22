@@ -13,6 +13,13 @@ import { modelAdi, useVeri, yuzde } from './yardimcilar'
 
 export type Sayfa = 'genel' | 'tespit' | 'defter' | 'turler' | 'modeller' | 'lab' | 'dokuman'
 
+/**
+ * Uygulama kabuğu: menü + seçili sayfa (sunum katmanı).
+ *
+ * Sayfalar birbirini içe aktarmaz; geçiş gerekiyorsa bu bileşen onlara bir işlev verir (git, fotografEkle).
+ * Böylece bir sayfa diğerlerini etkilemeden değiştirilebilir. Birkaç sayfa için adresin # bölümü yeterli
+ * olduğundan yönlendirme kütüphanesi eklenmedi (KISS).
+ */
 const MENU: { sayfa: Sayfa; ad: string; ikon: LucideIcon }[] = [
   { sayfa: 'genel', ad: 'Genel Bakış', ikon: House },
   { sayfa: 'tespit', ad: 'Tespit', ikon: ScanSearch },
@@ -35,6 +42,8 @@ export default function App() {
   const { veri: modeller } = useVeri(api.modeller)
   const anaModel = modeller?.modeller.find((m) => m.ana_model && m.mimari === modeller.varsayilan)
 
+  // Observer mantığı: tarayıcı (subject) adres değişince abone olan işlevi çağırır. Dönen işlev aboneliği
+  // bırakır; bırakılmazsa bileşen kaldırıldıktan sonra da çağrılmaya devam ederdi.
   useEffect(() => {
     const dinle = () => setSayfa(adrestekiSayfa())
     window.addEventListener('hashchange', dinle)

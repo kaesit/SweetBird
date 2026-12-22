@@ -16,6 +16,13 @@
  *    En az ASGARI_KUS kuş gözlemi olmayan hücreler hiç çizilmez.
  *
  * Veri: iNaturalist araştırma düzeyi gözlemleri (GBIF'teki iNaturalist veri seti).
+ *
+ * TEMPLATE METHOD: Karoların ne zaman isteneceği, nereye yerleşeceği ve ne zaman kaldırılacağı Leaflet'in
+ * GridLayer sınıfında tanımlıdır (AbstractClass). Biz yalnızca değişen adımı, createTile'ı yazarız
+ * (ConcreteClass); kaydırma ve yakınlaştırma akışını yeniden yazmayız.
+ *
+ * Sorumluluk ayrımı: bu dosya React'i bilmez. Ölçek değişince kurucuya verilen işlevi çağırır; lejantı
+ * çizmek TurHaritasi bileşeninin işidir.
  */
 import L from 'leaflet'
 import { VectorTile } from '@mapbox/vector-tile'
@@ -38,6 +45,7 @@ interface Hucre { x: number; y: number; b: number; n: number }   // ekran piksel
 type Karo = Map<string, Hucre>
 
 /* ------------------------------------------------------------------ veri */
+// Önbellekte sonuç değil Promise saklanır: aynı karo yanıt gelmeden ikinci kez istenirse yeni istek açılmaz.
 const onbellek = new Map<string, Promise<Karo>>()
 
 function karoGetir(taksonKey: number, kare: number, z: number, x: number, y: number): Promise<Karo> {
