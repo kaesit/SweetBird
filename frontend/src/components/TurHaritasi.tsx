@@ -63,7 +63,7 @@ function Harita({ tur, konum, onTikla, yukseklik }: {
   const tiklama = useRef(onTikla)
   tiklama.current = onTikla
 
-  const [altlik, setAltlik] = useState<Altlik>('harita')
+  const [altlik, setAltlik] = useState<Altlik>('arazi')
   const [mod, setMod] = useState<IsiModu>('yogunluk')
   const [olcek, setOlcek] = useState<Olcek | null>(null)
 
